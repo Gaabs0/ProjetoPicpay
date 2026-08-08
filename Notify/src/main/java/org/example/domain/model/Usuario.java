@@ -10,15 +10,15 @@ import java.math.BigDecimal;
 public class Usuario {
 
     private final Long id;
-    private final String fullName;
+    private final String nome;
     private final String cpf;
     private final String email;
     private final UsuarioTipo tipo;
     private BigDecimal balance;
 
-    public Usuario(Long id, String fullName, String cpf, String email, UsuarioTipo tipo, BigDecimal balance) {
+    public Usuario(Long id, String nome, String cpf, String email, UsuarioTipo tipo, BigDecimal balance) {
         this.id = id;
-        this.fullName = fullName;
+        this.nome = nome;
         this.cpf = cpf;
         this.email = email;
         this.tipo = tipo;
@@ -30,7 +30,7 @@ public class Usuario {
     }
 
     public String getFullName() {
-        return fullName;
+        return nome;
     }
 
     public String getCpf() {
