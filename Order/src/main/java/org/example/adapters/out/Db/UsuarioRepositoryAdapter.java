@@ -8,6 +8,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.math.BigDecimal;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -38,5 +39,10 @@ public class UsuarioRepositoryAdapter implements UsuarioRepositoryPort
     public void addBalance(Long id, BigDecimal balance) {
         if (jpaRepository.addBalance(id, balance) == 0)
             throw new IllegalArgumentException("Usuário não encontrado.");
+    }
+
+    @Override
+    public Optional<Usuario> findById(Long id) {
+        return jpaRepository.findById(id).map(converter::ConvertUsuarioEntityToDomain);
     }
 }

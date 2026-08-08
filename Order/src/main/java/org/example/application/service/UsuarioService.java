@@ -33,9 +33,6 @@ public class  UsuarioService implements UsuarioUseCase {
         if(balance == null || balance.compareTo(BigDecimal.ZERO) <= 0)
             throw new IllegalArgumentException("O valor do depósito deve ser maior que zero.");
 
-        // A coluna é NUMERIC(19,2): um valor com mais casas seria arredondado em
-        // silêncio pelo banco. Recusar é melhor do que creditar um valor diferente
-        // do que o cliente pediu.
         if(balance.scale() > 2)
             throw new IllegalArgumentException("O valor do depósito não pode ter mais de duas casas decimais.");
 
