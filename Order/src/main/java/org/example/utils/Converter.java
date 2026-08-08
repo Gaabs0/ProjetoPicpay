@@ -6,6 +6,8 @@ import org.example.adapters.out.Db.UsuarioEntity;
 import org.example.domain.Usuario;
 import org.springframework.stereotype.Component;
 
+import java.math.BigDecimal;
+
 @Component
 public class Converter {
     public Usuario ConvertUsuarioRequestToDomain(UsuarioRequest request){
@@ -15,7 +17,7 @@ public class Converter {
                 .email(request.getEmail())
                 .senha(request.getSenha())
                 .tipo(request.getTipo())
-                .saldo(0.0)
+                .saldo(BigDecimal.ZERO)
                 .build();
 
     }

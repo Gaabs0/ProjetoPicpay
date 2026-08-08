@@ -3,6 +3,8 @@ package org.example.adapters.in.web;
 import lombok.Builder;
 import lombok.Data;
 import org.example.domain.UsuarioTipo;
+
+import java.math.BigDecimal;
 @Data
 @Builder
 public class UsuarioResponse {
@@ -10,6 +12,6 @@ public class UsuarioResponse {
     private String nome;
     private String cpf;
     private String email;
-    private Double saldo;
+    private BigDecimal saldo;
     private UsuarioTipo tipo;
 }

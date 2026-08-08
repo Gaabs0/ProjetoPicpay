@@ -4,7 +4,7 @@ CREATE TABLE tb_user (
     cpf         VARCHAR(20) NOT NULL,
     email       VARCHAR(255) NOT NULL,
     senha       VARCHAR(255) NOT NULL,
-    saldo       FLOAT NOT NULL,
+    saldo       NUMERIC(19,2) NOT NULL,
     tipo        VARCHAR(20) NOT NULL
 );
 
