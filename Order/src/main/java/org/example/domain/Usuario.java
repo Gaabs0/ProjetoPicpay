@@ -4,6 +4,8 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+
+import java.math.BigDecimal;
 @Data
 @Builder
 @NoArgsConstructor
@@ -14,7 +16,7 @@ public class Usuario {
     private String cpf;
     private String email;
     private String senha ;
-    private Double saldo;
+    private BigDecimal saldo;
     private UsuarioTipo tipo;
 
 
