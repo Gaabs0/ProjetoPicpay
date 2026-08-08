@@ -6,4 +6,5 @@ public interface UsuarioRepositoryPort {
     Usuario save (Usuario domain);
     Boolean validEmail (String email);
     Boolean validCpf(String cpf);
+    void addBalance(Long id, Double balance);
 }

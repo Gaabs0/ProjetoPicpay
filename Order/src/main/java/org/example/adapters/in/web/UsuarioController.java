@@ -17,9 +17,29 @@ public class UsuarioController {
     @PostMapping("/create")
     public ResponseEntity<UsuarioResponse> createuser(@RequestBody UsuarioRequest request) {
 
-        var domain = converter.ConvertUsuarioRequestToDomain(request);
-        var response = converter.ConvertUsuarioDomainToResponse(usuarioService.createuser(domain));
-        return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
+        try{
+            var domain = converter.ConvertUsuarioRequestToDomain(request);
+            var response = converter.ConvertUsuarioDomainToResponse(usuarioService.createuser(domain));
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body(response);
+
+        } catch (Exception e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(null);
+        }
 
     }
+
+    @PostMapping("/addbalance")
+    public ResponseEntity<String> AddBalance(@RequestBody BalanceRequest request){
+
+        try{
+            usuarioService.AddBalance(request.getId(), request.getValor());
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body("Sucesso!");
+
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());
+        }
+
+    }
+
+
 }

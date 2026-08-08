@@ -5,6 +5,7 @@ import org.example.application.port.out.UsuarioRepositoryPort;
 import org.example.domain.Usuario;
 import org.example.utils.Converter;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 @Component
 @RequiredArgsConstructor
@@ -28,5 +29,12 @@ public class UsuarioRepositoryAdapter implements UsuarioRepositoryPort
     @Override
     public Boolean validCpf(String cpf){
         return !jpaRepository.existsByCpf(cpf);
+    }
+
+    @Override
+    @Transactional
+    public void addBalance(Long id, Double balance) {
+        if (jpaRepository.addBalance(id, balance) == 0)
+            throw new IllegalArgumentException("Usuário não encontrado.");
     }
 }

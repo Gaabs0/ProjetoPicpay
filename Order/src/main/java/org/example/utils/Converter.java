@@ -47,6 +47,7 @@ public class Converter {
         return UsuarioResponse.builder()
                 .id(domain.getId())
                 .nome(domain.getNome())
+                .cpf(domain.getCpf())
                 .email(domain.getEmail())
                 .saldo(domain.getSaldo())
                 .tipo(domain.getTipo())

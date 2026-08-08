@@ -2,6 +2,6 @@ package org.example.domain;
 
 public enum UsuarioTipo {
 
-    USUAARIO,
+    USUARIO,
     LOJISTA
 }
