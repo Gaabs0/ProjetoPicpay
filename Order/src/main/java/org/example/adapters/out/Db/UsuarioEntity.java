@@ -1,5 +1,6 @@
 package org.example.adapters.out.Db;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -12,6 +13,8 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 import org.example.domain.UsuarioTipo;
+
+import java.math.BigDecimal;
 @Entity
 @Data
 @Builder
@@ -26,7 +29,8 @@ public class UsuarioEntity {
     private String cpf;
     private String email;
     private String senha ;
-    private Double saldo;
+    @Column(precision = 19, scale = 2)
+    private BigDecimal saldo;
     @Enumerated(EnumType.STRING)
     private UsuarioTipo tipo;
 
