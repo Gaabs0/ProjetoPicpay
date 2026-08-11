@@ -16,41 +16,6 @@ services:
       timeout: 5s
       retries: 10
 
-  postgres-payment:
-    image: postgres:16-alpine
-    container_name: picpay-postgres-payment
-    environment:
-      POSTGRES_DB: payment_db
-      POSTGRES_USER: payment_user
-      POSTGRES_PASSWORD: payment_pass
-    ports:
-      - "5434:5432"
-    volumes:
-      - postgres-payment-data:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U payment_user -d payment_db"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-  postgres-notify:
-    image: postgres:16-alpine
-    container_name: picpay-postgres-notify
-    environment:
-      POSTGRES_DB: notify_db
-      POSTGRES_USER: notify_user
-      POSTGRES_PASSWORD: notify_pass
-    ports:
-      - "5435:5432"
-    volumes:
-      - postgres-notify-data:/var/lib/postgresql/data
-    healthcheck:
-      test: [ "CMD-SHELL", "pg_isready -U notify_user -d notify_db" ]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
-
   kafka:
     image: bitnamilegacy/kafka:3.9
     container_name: picpay-kafka
@@ -90,6 +55,4 @@ services:
 
 volumes:
   postgres-order-data:
-  postgres-payment-data:
-  postgres-notify-data:
   kafka-data:
