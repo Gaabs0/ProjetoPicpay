@@ -10,5 +10,5 @@ import java.util.UUID;
 @Repository
 public interface OutboxJPARepository extends JpaRepository<OutboxEntity, UUID> {
 
-    List<OutboxEntity> findByProcessedFalseOrderByCreatedAtAsc(Limit limit);
+    List<OutboxEntity> findByTopicAndProcessedFalseOrderByCreatedAtAsc(String topic, Limit limit);
 }

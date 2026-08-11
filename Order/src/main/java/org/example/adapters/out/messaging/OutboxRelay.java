@@ -15,13 +15,14 @@ import org.springframework.stereotype.Component;
 public class OutboxRelay {
 
     private static final int BATCH_SIZE = 100;
+    private static final String TOPIC = "transfer_requests";
 
     private final OutboxRepositoryPort outboxRepositoryPort;
     private final KafkaTemplate kafkaTemplate;
 
     @Scheduled(fixedDelayString = "${outbox.relay.fixed-delay-ms:500}")
     public void relayPendingEvents() {
-        for (OutboxEvent event : outboxRepositoryPort.findUnprocessedBatch(BATCH_SIZE)) {
+        for (OutboxEvent event : outboxRepositoryPort.findUnprocessedBatch(TOPIC, BATCH_SIZE)) {
             publish(event);
         }
     }

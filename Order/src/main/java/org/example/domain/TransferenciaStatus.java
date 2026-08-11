@@ -4,5 +4,5 @@ public enum TransferenciaStatus {
 
     PENDING,
     APPROVED,
-    REJECTED
+    DECLINED
 }
