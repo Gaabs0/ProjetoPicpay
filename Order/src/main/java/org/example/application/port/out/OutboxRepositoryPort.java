@@ -9,7 +9,7 @@ public interface OutboxRepositoryPort {
 
     OutboxEvent save(OutboxEvent event);
 
-    List<OutboxEvent> findUnprocessedBatch(int limit);
+    List<OutboxEvent> findUnprocessedBatch(String topic, int limit);
 
     void markProcessed(UUID eventId);
 }

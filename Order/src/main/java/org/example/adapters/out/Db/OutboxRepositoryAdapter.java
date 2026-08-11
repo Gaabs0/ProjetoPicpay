@@ -24,8 +24,8 @@ public class OutboxRepositoryAdapter implements OutboxRepositoryPort {
     }
 
     @Override
-    public List<OutboxEvent> findUnprocessedBatch(int limit) {
-        return jpaRepository.findByProcessedFalseOrderByCreatedAtAsc(Limit.of(limit)).stream()
+    public List<OutboxEvent> findUnprocessedBatch(String topic, int limit) {
+        return jpaRepository.findByTopicAndProcessedFalseOrderByCreatedAtAsc(topic, Limit.of(limit)).stream()
             .map(entity -> new OutboxEvent(entity.getEventId(), entity.getEventType(), entity.getTopic(),
                 entity.getPayload(), entity.getCreatedAt(), entity.isProcessed()))
             .toList();
